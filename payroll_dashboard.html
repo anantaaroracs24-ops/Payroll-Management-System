@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payroll Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+header {
+    background: #142b4a;
+    color: white;
+    padding: 28px 40px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.container {
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #2563eb;
+    margin-bottom: 0;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.chart-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000c;
+    min-height: 350px;
+}
+
+.chart-card h3 {
+    margin-top: 0;
+}
+
+canvas {
+    max-height: 280px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background: #eaf1fb;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media(max-width: 850px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+    .charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Payroll Management System</h1>
+    <p>Employee Salary & Payroll Analytics Dashboard | October</p>
+</header>
+
+<div class="container">
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Employees</h3>
+        <h2 id="employees"></h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Payroll</h3>
+        <h2 id="payroll"></h2>
+    </div>
+
+    <div class="card">
+        <h3>Average Net Salary</h3>
+        <h2 id="average"></h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Deductions</h3>
+        <h2 id="deductions"></h2>
+    </div>
+</div>
+
+<div class="charts">
+
+    <div class="chart-card">
+        <h3>Department-wise Payroll</h3>
+        <canvas id="departmentChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Employee Salary Comparison</h3>
+        <canvas id="employeeChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Salary Distribution</h3>
+        <canvas id="distributionChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Basic Salary vs Net Salary</h3>
+        <canvas id="scatterChart"></canvas>
+    </div>
+
+</div>
+
+<h2 style="margin-top:35px">Employee Payroll Details</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Employee</th>
+    <th>Basic Salary</th>
+    <th>Deductions</th>
+    <th>Net Salary</th>
+</tr>
+</thead>
+<tbody id="employeeTable"></tbody>
+</table>
+
+</div>
+
+<footer>
+Payroll Management System | Python + MySQL + HTML Dashboard
+</footer>
+
+<script>
+
+const data = {"employees": 12, "payroll": 614640.0, "average": 51220.0, "deductions": 47280.0, "departments": {"labels": ["Finance", "HR", "IT", "Marketing"], "values": [170040.0, 137280.0, 104520.0, 202800.0]}, "employee": {"labels": ["Tanya Bose", "Meera Kapoor", "Dev Malhotra", "Vikram Das", "Isha Jain", "Kabir Gupta", "Sana Khan", "Priya Singh", "Rohan Mehta", "Aditya Roy", "Ananya Verma", "Aarav Sharma"], "values": [71240.0, 67600.0, 63960.0, 60320.0, 56680.0, 53040.0, 49400.0, 45760.0, 42120.0, 38480.0, 34840.0, 31200.0]}, "distribution": {"labels": ["(31159.96, 39208.0]", "(39208.0, 47216.0]", "(47216.0, 55224.0]", "(55224.0, 63232.0]", "(63232.0, 71240.0]"], "values": [3, 2, 2, 2, 3]}, "scatter": [{"x": 68500.0, "y": 71240.0}, {"x": 65000.0, "y": 67600.0}, {"x": 61500.0, "y": 63960.0}, {"x": 58000.0, "y": 60320.0}, {"x": 54500.0, "y": 56680.0}, {"x": 51000.0, "y": 53040.0}, {"x": 47500.0, "y": 49400.0}, {"x": 44000.0, "y": 45760.0}, {"x": 40500.0, "y": 42120.0}, {"x": 37000.0, "y": 38480.0}, {"x": 33500.0, "y": 34840.0}, {"x": 30000.0, "y": 31200.0}]};
+
+function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN", {
+        maximumFractionDigits: 0
+    });
+}
+
+// KPI cards
+document.getElementById("employees").innerText = data.employees;
+document.getElementById("payroll").innerText = money(data.payroll);
+document.getElementById("average").innerText = money(data.average);
+document.getElementById("deductions").innerText = money(data.deductions);
+
+// Department chart
+new Chart(document.getElementById("departmentChart"), {
+    type: "bar",
+    data: {
+        labels: data.departments.labels,
+        datasets: [{
+            label: "Total Net Payroll",
+            data: data.departments.values,
+            backgroundColor: "#3b82f6",
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+    }
+});
+
+// Employee salary chart
+new Chart(document.getElementById("employeeChart"), {
+    type: "bar",
+    data: {
+        labels: data.employee.labels,
+        datasets: [{
+            label: "Net Salary",
+            data: data.employee.values,
+            backgroundColor: "#14b8a6",
+            borderRadius: 5
+        }]
+    },
+    options: {
+        indexAxis: "y",
+        responsive: true,
+        plugins: { legend: { display: false } }
+    }
+});
+
+// Salary distribution
+new Chart(document.getElementById("distributionChart"), {
+    type: "bar",
+    data: {
+        labels: data.distribution.labels,
+        datasets: [{
+            label: "Employees",
+            data: data.distribution.values,
+            backgroundColor: "#8b5cf6"
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+    }
+});
+
+// Basic salary vs net salary
+new Chart(document.getElementById("scatterChart"), {
+    type: "scatter",
+    data: {
+        datasets: [{
+            label: "Employees",
+            data: data.scatter,
+            backgroundColor: "#f59e0b"
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            x: { title: { display: true, text: "Basic Salary" } },
+            y: { title: { display: true, text: "Net Salary" } }
+        }
+    }
+});
+
+// Employee table
+const table = document.getElementById("employeeTable");
+
+data.employee.labels.forEach((name, i) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${money(data.scatter[i].x)}</td>
+        <td>${money(data.scatter[i].x - data.scatter[i].y)}</td>
+        <td>${money(data.employee.values[i])}</td>
+    `;
+
+    table.appendChild(row);
+});
+
+</script>
+</body>
+</html>

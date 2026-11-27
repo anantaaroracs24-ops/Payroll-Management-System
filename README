@@ -1,0 +1,62 @@
+# Payroll Management System
+
+A database management system project developed using Python and MySQL
+to manage employee salary records, payroll calculations, deductions,
+and department-wise salary analytics.
+
+## Technologies Used
+
+- Python
+- MySQL
+- SQL
+- Pandas
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- HTML
+- Chart.js
+
+## Features
+
+- Employee and department management
+- Attendance management
+- Payroll calculation
+- Salary and deduction analysis
+- SQL queries using JOIN, GROUP BY, ORDER BY and aggregate functions
+- Data visualization
+- Interactive HTML payroll dashboard
+
+## Visualizations
+
+- Department-wise payroll analysis
+- Employee salary comparison
+- Salary distribution
+- Basic salary vs net salary
+- Payroll KPI dashboard
+- Department salary box plot
+- Payroll heatmap
+- Payroll distribution donut chart
+
+## Project Structure
+
+- `Payroll_Management_System.ipynb` - Main project notebook
+- `payroll_dashboard.html` - Interactive dashboard
+
+## How to Run
+
+1. Install Python.
+2. Install required libraries:
+
+   `pip install mysql-connector-python pandas matplotlib seaborn`
+
+3. Install Jupyter:
+
+   `pip install notebook ipykernel`
+
+4. Start MySQL server.
+5. Open the notebook and execute the cells.
+6. Open `payroll_dashboard.html` in a browser.
+
+## Author
+
+Computer Science Engineering Student
